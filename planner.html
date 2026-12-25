@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmoothieLab — План недели</title>
+  <style>
+    :root{--bg:#f4f5f7;--sf:#fff;--soft:#f1f3f6;--tx:#1c1e21;--mt:#6c727f;--bd:#e5e7eb;--bl:#3b82f6;--lk:#2f6fde;--dk:#1f1f1f}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:40px}
+    .wrap{max-width:560px;margin:0 auto}
+    .hdr{position:sticky;top:0;z-index:40;height:54px;padding:0 14px;background:var(--sf);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between}
+    .logo{font-weight:900;font-size:18px;text-decoration:none;color:#111827}.logo i{color:var(--bl);font-style:normal}
+    .ico{width:34px;height:34px;border:none;border-radius:50%;background:transparent;font-size:17px;cursor:pointer}
+    .ava{width:32px;height:32px;border-radius:50%;background:#111827;color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+    .dd{display:none;position:sticky;top:54px;z-index:39;background:var(--sf);border-bottom:1px solid var(--bd);padding:12px 14px;font-size:13px;line-height:1.7}
+    .dd.open{display:block}.dd a{color:var(--lk);text-decoration:none}
+    .hero{padding:16px 14px;background:linear-gradient(155deg,#27272a,#3f3f46 55%,#18181b)}
+    .pills{display:flex;flex-wrap:wrap;gap:8px}
+    .pill{display:inline-flex;gap:5px;background:#fff;color:var(--lk);text-decoration:none;font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px}
+    .pill span{color:#6b7280;font-size:11px}.pill.active{background:var(--dk);color:#fff}.pill.active span{color:#d1d5db}
+    .body{padding:12px;display:flex;flex-direction:column;gap:12px}
+    .card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:14px}
+    .btn-blue{width:100%;border:none;border-radius:10px;background:var(--bl);color:#fff;font-size:14px;font-weight:600;padding:10px;cursor:pointer;margin-top:8px}
+    .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+    .tbtn{border:1px solid var(--bd);background:var(--sf);color:var(--lk);font-size:13px;font-weight:600;border-radius:10px;padding:9px;cursor:pointer}
+    .in{width:100%;border:1px solid var(--bd);border-radius:10px;padding:8px 10px;font-size:14px;background:#fff;outline:none}
+    .row{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:8px;display:flex;flex-direction:column;gap:6px}
+    .modal{position:fixed;inset:0;z-index:90;background:rgba(15,23,42,.48);display:none;align-items:flex-end;justify-content:center;padding:10px}
+    .modal.open{display:flex}.sheet{width:100%;max-width:540px;height:72vh;background:#fff;border-radius:18px;display:flex;flex-direction:column;overflow:hidden}
+    .feed{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+    .msg{max-width:88%;padding:8px 11px;border-radius:12px;font-size:14px}
+    .msg.u{align-self:flex-end;background:var(--bl);color:#fff}.msg.b{align-self:flex-start;background:#fff;border:1px solid var(--bd)}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hdr">
+    <a class="logo" href="index.html"><i>●</i>SMOOTHIELAB</a>
+    <div><button type="button" class="ico" id="ddB">🔍</button><button type="button" class="ico" id="tc">💬</button><a class="ava" href="business.html">🥤</a></div>
+  </header>
+  <div class="dd" id="dd"><a href="index.html">Главная</a> · <a href="recipes.html">Рецепты</a> · <a href="constructor.html">Конструктор</a> · <a href="python.html">Python</a> · <a href="planner.html">План</a> · <a href="search.html">Поиск</a> · <a href="tools.html">Трекер</a> · <a href="studio.html">PNG/GPU</a> · <a href="shop.html">Покупки</a> · <a href="business.html">B2B</a></div>
+  <section class="hero"><div class="pills">
+    <a class="pill" href="index.html">Главная <span>10</span></a><a class="pill" href="recipes.html">Рецепты <span>50</span></a>
+    <a class="pill" href="constructor.html">Конструктор <span>1000</span></a><a class="pill" href="python.html">Python <span>py</span></a>
+    <a class="pill active" href="planner.html">План <span>7</span></a><a class="pill" href="search.html">Поиск <span>web</span></a>
+    <a class="pill" href="tools.html">Трекер <span>5</span></a><a class="pill" href="studio.html">Студия <span>GPU</span></a>
+    <a class="pill" href="shop.html">Покупки <span>0</span></a><a class="pill" href="business.html">Бизнес <span>B2B</span></a>
+  </div></section>
+  <div class="body">
+    <section class="card">
+      <strong>🤖 SmoothieAI</strong>
+      <div id="cp" style="font-size:13px;color:var(--mt);margin-top:4px;">Подберу смузи как дополнение к основным приёмам пищи на неделю.</div>
+      <button type="button" class="btn-blue" id="oc">Открыть чат</button>
+    </section>
+    <section class="card">
+      <div class="toolbar"><button type="button" class="tbtn" id="rnd">Заполнить случайно</button><button type="button" class="tbtn" id="toShop">В список покупок</button></div>
+      <div id="tot" style="font-size:13px;font-weight:700;margin-bottom:4px;">Выбрано дней: 0 · 0 ккал</div>
+      <div id="days"></div>
+    </section>
+  </div>
+</main>
+<div class="modal" id="cm"><div class="sheet">
+  <div style="padding:10px 14px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;"><strong>🤖 SmoothieAI</strong><button type="button" class="ico" id="cc">✕</button></div>
+  <div class="feed" id="fd"></div>
+  <form id="cf" style="padding:10px;display:flex;gap:8px;border-top:1px solid var(--bd);"><input class="in" id="ci" required placeholder="Сообщение..."><button class="tbtn" type="submit">→</button></form>
+</div></div>
+<script>
+  const DAYS = ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+  const BASE = [
+    {id:'r1',title:'Ягодный энерджайзер',kcal:240,items:['Клубника 120 г','Банан 100 г','Сок апельсиновый 150 мл']},
+    {id:'r2',title:'Яблоко и шпинат',kcal:185,items:['Шпинат 50 г','Яблоко зелёное 120 г','Йогурт натуральный 100 г']},
+    {id:'r3',title:'Протеиновый пломбир',kcal:320,items:['Молоко 1.5% 200 мл','Банан 100 г','Протеин 30 г']},
+    {id:'r4',title:'Манго-маракуйя',kcal:215,items:['Манго 120 г','Маракуйя 60 г','Вода кокосовая 150 мл']},
+    {id:'r5',title:'Черничный бархат',kcal:225,items:['Черника 100 г','Йогурт греческий 100 г']},
+    {id:'r6',title:'Киви и банан',kcal:195,items:['Киви 100 г','Банан 80 г','Мята 10 г','Йогурт 100 г']},
+    {id:'r7',title:'Шоколад-арахис',kcal:390,items:['Молоко овсяное 180 мл','Какао 15 г','Арахисовая паста 20 г']}
+  ];
+  const rd=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch{return f}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+  let plan = rd('smoothielab_v3_weekplan', {});
+  const all = () => [...rd('smoothielab_v3_my_recipes', []), ...BASE];
+  const draw = () => {
+    const list = all(), byId = new Map(list.map(r => [r.id, r]));
+    let kcal = 0, cnt = 0;
+    days.innerHTML = DAYS.map((d, i) => {
+      const r = byId.get(plan[i]);
+      if (r) { kcal += r.kcal; cnt++; }
+      return `<div class="row"><strong style="font-size:13px">${d}</strong><select class="in" data-d="${i}"><option value="">— Без напитка —</option>${list.map(x => `<option value="${x.id}" ${plan[i]===x.id?'selected':''}>${x.title} (${x.kcal} ккал)</option>`).join('')}</select></div>`;
+    }).join('');
+    tot.textContent = `Выбрано дней: ${cnt} · ${Math.round(kcal)} ккал`;
+    days.querySelectorAll('[data-d]').forEach(s => s.onchange = () => { plan[s.dataset.d] = s.value; wr('smoothielab_v3_weekplan', plan); draw(); });
+  };
+  ddB.onclick = () => dd.classList.toggle('open');
+  rnd.onclick = () => { const l = all(); DAYS.forEach((_, i) => plan[i] = l[i % l.length].id); wr('smoothielab_v3_weekplan', plan); draw(); };
+  toShop.onclick = () => {
+    const byId = new Map(all().map(r => [r.id, r])), shop = rd('smoothielab_v3_shop', []);
+    DAYS.forEach((_, i) => { const r = byId.get(plan[i]); if (r) r.items.forEach(x => shop.unshift({ text: x, done: false })); });
+    wr('smoothielab_v3_shop', shop); toShop.textContent = 'Добавлено ✓';
+  };
+  const K='smoothie_real_llm_history_v1';let mem=rd(K,[]);
+  const paint=()=>{const a=mem.length?mem:[{role:'assistant',content:'Назови любимые фрукты и ягоды — подберу напитки на неделю.'}];fd.innerHTML=a.map(m=>`<div class="msg ${m.role==='user'?'u':'b'}"></div>`).join('');[...fd.children].forEach((e,i)=>e.textContent=a[i].content);fd.scrollTop=fd.scrollHeight;};
+  oc.onclick=tc.onclick=()=>{cm.classList.add('open');paint();};cc.onclick=()=>cm.classList.remove('open');
+  cf.onsubmit=async e=>{e.preventDefault();const t=ci.value.trim();if(!t)return;ci.value='';mem.push({role:'user',content:t});paint();try{const r=await fetch('https://pollinations.ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',messages:[{role:'system',content:'Ассистент SmoothieLab, отвечай кратко.'},...mem.slice(-8)]})}).then(x=>x.json());const rep=(r.choices?.[0]?.message?.content||'Нет ответа').trim();mem.push({role:'assistant',content:rep});wr(K,mem.slice(-14));cp.textContent=rep.slice(0,64);}catch{mem.push({role:'assistant',content:'Ошибка сети.'});}paint();};
+  draw();
+</script>
+</body>
+</html>
